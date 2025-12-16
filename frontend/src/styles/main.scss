@@ -1,0 +1,252 @@
+// 游戏道具交易平台 - 赛博朋克风格主题
+:root {
+  // 主色调 - 霓虹色彩
+  --primary-color: #00f5ff;
+  --secondary-color: #ff00ff;
+  --accent-color: #ffff00;
+  --success-color: #00ff88;
+  --warning-color: #ff9500;
+  --danger-color: #ff3366;
+
+  // 背景色 - 深色系
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #12122a;
+  --bg-card: #1a1a3e;
+  --bg-hover: #252550;
+
+  // 文字颜色
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0c0;
+  --text-muted: #606080;
+
+  // 边框和阴影
+  --border-color: #2a2a5a;
+  --glow-primary: 0 0 20px rgba(0, 245, 255, 0.3);
+  --glow-secondary: 0 0 20px rgba(255, 0, 255, 0.3);
+
+  // 渐变
+  --gradient-primary: linear-gradient(135deg, #00f5ff 0%, #ff00ff 100%);
+  --gradient-card: linear-gradient(145deg, #1a1a3e 0%, #12122a 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+// 标题使用科幻字体
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+}
+
+// 自定义滚动条
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+  
+  &:hover {
+    background: var(--primary-color);
+  }
+}
+
+// 链接样式
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    color: var(--secondary-color);
+    text-shadow: var(--glow-primary);
+  }
+}
+
+// 按钮基础样式
+.btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  color: var(--bg-primary);
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  
+  &:hover {
+    box-shadow: var(--glow-primary), var(--glow-secondary);
+    transform: translateY(-2px);
+  }
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Orbitron', sans-serif;
+  
+  &:hover {
+    background: var(--primary-color);
+    color: var(--bg-primary);
+    box-shadow: var(--glow-primary);
+  }
+}
+
+// 卡片样式
+.card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-primary);
+    transform: translateY(-4px);
+  }
+}
+
+// 输入框样式覆盖
+.el-input__wrapper {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+  
+  &:hover, &:focus {
+    border-color: var(--primary-color) !important;
+  }
+}
+
+.el-input__inner {
+  color: var(--text-primary) !important;
+  
+  &::placeholder {
+    color: var(--text-muted) !important;
+  }
+}
+
+// Element Plus 按钮覆盖
+.el-button--primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  
+  &:hover {
+    opacity: 0.9;
+    box-shadow: var(--glow-primary);
+  }
+}
+
+// 标签样式
+.tag-rarity {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  
+  &.legendary {
+    background: linear-gradient(135deg, #ff9500, #ff5500);
+    color: #fff;
+  }
+  
+  &.epic {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+  }
+  
+  &.rare {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: #fff;
+  }
+  
+  &.common {
+    background: var(--border-color);
+    color: var(--text-secondary);
+  }
+}
+
+// 价格样式
+.price {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-color);
+  
+  .currency {
+    font-size: 14px;
+    margin-right: 4px;
+  }
+  
+  .original {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+}
+
+// 背景装饰
+.cyber-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+// 动画
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
